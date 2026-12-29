@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6ef" />
+    <meta name="description" content="AgriVed agricultural decision support prototype." />
+    <title>AgriVed · Field decisions, made clearer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}?v=3" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="AgriVed home"><span class="brand-mark">a<span>v</span></span><span>AgriVed<small>FIELD INTELLIGENCE</small></span></a>
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="navigation" aria-label="Main navigation">
+          <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span>Overview</a>
+          <a class="nav-link" href="#recommendations"><span class="nav-icon">✳</span>Crop advisor</a>
+          <a class="nav-link" href="#disease"><span class="nav-icon">⌁</span>Leaf health</a>
+        </nav>
+        <div class="sidebar-bottom"><div class="help-card"><span class="help-icon">✦</span><strong>Growing together</strong><p>Simple insights for a more resilient harvest.</p></div><div class="profile"><div class="avatar">FK</div><div><strong>Farm workspace</strong><small>Field manager</small></div><span class="more">···</span></div></div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar"><div class="breadcrumb"><span data-i18n="workspace">Workspace</span> <b>/</b> <strong data-i18n="overview">Overview</strong></div><div class="top-actions"><span class="today"><span class="status-dot"></span><span data-i18n="decisionSupport">Decision support</span></span><label class="language-label" for="language" data-i18n="language">Language</label><select id="language" aria-label="Interface language"><option value="en">English</option><option value="hi">हिन्दी</option></select></div></header>
+
+        <section class="welcome"><div><div class="eyebrow" data-i18n="companion">YOUR AGRICULTURAL COMPANION</div><h1><span data-i18n="goodDecisions">Good decisions</span><br /><em data-i18n="growHere">grow here.</em></h1><p class="welcome-copy" data-i18n="welcomeCopy">A clearer view of your field conditions, with practical guidance for the season ahead.</p><a class="text-link" href="#recommendations"><span data-i18n="exploreField">Explore your field</span> <span>↗</span></a></div><div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="plant plant-one"><i></i><b></b></div><div class="plant plant-two"><i></i><b></b></div><div class="art-label"><span data-i18n="fieldNote">FIELD NOTE 01</span><strong data-i18n="healthySeasons">Healthy soil.<br />Stronger seasons.</strong></div></div></section>
+
+        <section class="section-heading"><div><div class="eyebrow muted" data-i18n="fieldTools">FIELD TOOLS</div><h2 data-i18n="whatKnow">What would you like to know?</h2></div><span class="section-note"><span data-i18n="twoWays">Two ways to get started</span> <span>↓</span></span></section>
+
+        <section class="tool-grid" aria-label="Agricultural tools">
+          <article class="tool-card crop-card" id="recommendations"><div class="card-top"><div class="tool-icon crop-icon">✳</div><span class="tag" data-i18n="soilClimate">SOIL + CLIMATE</span></div><h3 data-i18n="findCrop">Find your next crop</h3><p class="card-description" data-i18n="cropDescription">Match your field conditions to crops that may be a good fit.</p>
+            <form id="crop-form" class="crop-form">
+              <div class="form-section-label"><span data-i18n="soilNutrients">SOIL NUTRIENTS</span> <span>kg / ha</span></div>
+              <div class="input-grid three"><label data-i18n-label="nitrogen">Nitrogen<input name="nitrogen" type="number" min="0" max="140" value="78" required /></label><label data-i18n-label="phosphorus">Phosphorus<input name="phosphorus" type="number" min="0" max="145" value="48" required /></label><label data-i18n-label="potassium">Potassium<input name="potassium" type="number" min="0" max="205" value="32" required /></label></div>
+              <div class="form-section-label climate-label" data-i18n="fieldConditions">FIELD CONDITIONS</div>
+              <div class="input-grid four"><label data-i18n-label="temperature">Temp <span>°C</span><input name="temperature" type="number" min="0" max="50" step="0.1" value="26" required /></label><label data-i18n-label="humidity">Humidity <span>%</span><input name="humidity" type="number" min="0" max="100" value="65" required /></label><label data-i18n-label="soilPh">Soil pH<input name="ph" type="number" min="0" max="14" step="0.1" value="6.5" required /></label><label data-i18n-label="rainfall">Rain <span>mm</span><input name="rainfall" type="number" min="0" max="500" value="90" required /></label></div>
+              <button class="primary-button" type="submit"><span data-i18n="getSuggestions">Get crop suggestions</span><span>↗</span></button>
+            </form><div id="crop-result" class="result-panel" aria-live="polite"></div>
+          </article>
+
+          <article class="tool-card disease-card" id="disease"><div class="card-top"><div class="tool-icon leaf-icon">⌁</div><span class="tag tag-light" data-i18n="maizeLeaf">MAIZE LEAF</span></div><h3 data-i18n="checkLeaf">Check a leaf image</h3><p class="card-description" data-i18n="leafDescription">Upload a maize leaf photo for a quick visual screening demo.</p>
+            <form id="image-form"><label class="upload-zone" for="leaf-image"><span class="upload-symbol">↑</span><strong data-i18n="dropImage">Drop an image here</strong><span><span data-i18n="orBrowse">or</span> <u data-i18n="browseFiles">browse files</u></span><small data-i18n="fileTypes">PNG, JPG or WEBP · up to 8 MB</small><input id="leaf-image" name="image" type="file" accept="image/png,image/jpeg,image/webp" required /></label><div class="image-preview" id="image-preview"></div><button class="secondary-button" type="submit"><span data-i18n="screenLeaf">Screen leaf image</span><span>↗</span></button></form><div id="disease-result" class="result-panel disease-result" aria-live="polite"></div><div class="prototype-note"><span>i</span><p data-i18n="prototypeNote">Prototype color screening only. Results are not a validated diagnosis.</p></div>
+          </article>
+        </section>
+        <section class="history-section"><div class="history-heading"><div><div class="eyebrow muted" data-i18n="localHistory">LOCAL HISTORY</div><h2 data-i18n="recentActivity">Recent activity</h2></div><button class="refresh-button" id="refresh-history" type="button" data-i18n="refresh">Refresh</button></div><div class="history-list" id="history-list" aria-live="polite"></div></section>
+        <footer><span>AgriVed <span class="footer-dot">·</span> <span data-i18n="footerDescription">Agricultural decision support prototype</span></span><span data-i18n="footerTagline">Built for informed field decisions</span></footer>
+      </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  </body>
+</html>
