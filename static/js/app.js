@@ -7,10 +7,12 @@ const uploadZone = document.querySelector(".upload-zone");
 const preview = document.querySelector("#image-preview");
 const historyList = document.querySelector("#history-list");
 const languageSelect = document.querySelector("#language");
+const themeToggle = document.querySelector("#theme-toggle");
 
 const translations = {
   en: {
     workspace: "Workspace", overview: "Overview", decisionSupport: "Decision support", language: "Language",
+    switchToDark: "Switch to dark theme", switchToLight: "Switch to light theme",
     workspaceCaption: "WORKSPACE", navOverview: "Overview", navCrop: "Crop advisor", navLeaf: "Leaf health",
     growingTogether: "Growing together", helpCopy: "Simple insights for a more resilient harvest.",
     farmWorkspace: "Farm workspace", fieldManager: "Field manager",
@@ -50,6 +52,7 @@ const translations = {
   },
   hi: {
     workspace: "कार्यस्थान", overview: "अवलोकन", decisionSupport: "कृषि निर्णय सहायता", language: "भाषा",
+    switchToDark: "डार्क थीम चालू करें", switchToLight: "लाइट थीम चालू करें",
     workspaceCaption: "कार्यस्थान", navOverview: "अवलोकन", navCrop: "फसल सलाहकार", navLeaf: "पत्ती स्वास्थ्य",
     growingTogether: "साथ मिलकर आगे बढ़ें", helpCopy: "बेहतर और मजबूत फसल के लिए सरल जानकारी।",
     farmWorkspace: "खेत कार्यस्थान", fieldManager: "खेत प्रबंधक",
@@ -95,6 +98,17 @@ function t(key) {
   return translations[language][key] || translations.en[key] || key;
 }
 
+function applyTheme(theme) {
+  const activeTheme = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = activeTheme;
+  localStorage.setItem("agrived-theme", activeTheme);
+  const label = activeTheme === "dark" ? t("switchToLight") : t("switchToDark");
+  themeToggle.textContent = activeTheme === "dark" ? "☀" : "☾";
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.title = label;
+  document.querySelector('meta[name="theme-color"]').content = activeTheme === "dark" ? "#111913" : "#f4f6ef";
+}
+
 function applyLanguage(nextLanguage) {
   language = translations[nextLanguage] ? nextLanguage : "en";
   localStorage.setItem("agrived-language", language);
@@ -116,6 +130,10 @@ function applyLanguage(nextLanguage) {
   document.querySelector(".profile strong").textContent = t("farmWorkspace");
   document.querySelector(".profile small").textContent = t("fieldManager");
   document.querySelector("#language").setAttribute("aria-label", t("language"));
+  const activeTheme = document.documentElement.dataset.theme || "light";
+  const themeLabel = activeTheme === "dark" ? t("switchToLight") : t("switchToDark");
+  themeToggle.setAttribute("aria-label", themeLabel);
+  themeToggle.title = themeLabel;
   document.title = language === "hi" ? "AgriVed · कृषि निर्णय सहायता" : "AgriVed · Field decisions, made clearer";
   if (cropResult.dataset.payload) renderCropResult(JSON.parse(cropResult.dataset.payload));
   if (diseaseResult.dataset.payload) renderDiseaseResult(JSON.parse(diseaseResult.dataset.payload));
@@ -287,5 +305,10 @@ imageForm.addEventListener("submit", async (event) => {
 });
 
 languageSelect.addEventListener("change", () => applyLanguage(languageSelect.value));
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(nextTheme);
+});
 document.querySelector("#refresh-history").addEventListener("click", loadHistory);
+applyTheme(localStorage.getItem("agrived-theme") || "light");
 applyLanguage(language);
